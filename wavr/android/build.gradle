@@ -1,0 +1,35 @@
+buildscript {
+    ext.kotlin_version = '1.9.24'
+    repositories {
+        google()
+        mavenCentral()
+        maven { url 'https://developer.huawei.com/repo/' }
+    }
+    dependencies {
+        // AGConnect plugin — required so the app installs/updates cleanly
+        // through AppGallery Connect on Huawei devices without Google Play.
+        // No HMS kits (push/ads/account) are used by Wavr, this is just the
+        // baseline plugin AGC expects to be present.
+        classpath 'com.huawei.agconnect:agcp:1.9.1.301'
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+        maven { url 'https://developer.huawei.com/repo/' }
+    }
+}
+
+rootProject.buildDir = '../build'
+subprojects {
+    project.buildDir = "${rootProject.buildDir}/${project.name}"
+}
+subprojects {
+    project.evaluationDependsOn(':app')
+}
+
+tasks.register("clean", Delete) {
+    delete rootProject.buildDir
+}

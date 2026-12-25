@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Prevents R8/ProGuard from stripping notification icons used by
+     just_audio_background on the media-control notification. Without this,
+     some EMUI builds (which run a stricter R8 config by default) silently
+     drop the icon and the lock-screen player shows a blank/broken image. -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@drawable/*,@mipmap/*" />
